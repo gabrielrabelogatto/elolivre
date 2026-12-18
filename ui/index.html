@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EloLivre</title>
+  <link rel="stylesheet" href="styles/theme.css" />
+  <link rel="stylesheet" href="styles/layout.css" />
+  <link rel="stylesheet" href="styles/board.css" />
+</head>
+<body>
+  <div class="wind-backdrop" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- TELA INICIAL (ONBOARDING CLEAN DARK) -->
+    <section id="onboarding-view" class="onboarding-view">
+      <div class="hero-board-wrap">
+        <div id="hero-board" class="chess-board"></div>
+      </div>
+
+      <div class="onboarding-brand">
+        <h1>EloLivre</h1>
+        <p>Treino real de xadrez, 100% local e gratuito.</p>
+      </div>
+
+      <div class="rating-entry-card">
+        <div class="chesscom-input-box">
+          <div id="chesscom-logo-slot" class="chesscom-logo-slot"></div>
+          <input
+            id="input-chesscom-rating"
+            type="number"
+            min="200"
+            max="3000"
+            placeholder="Seu rating no Chess.com"
+          />
+        </div>
+        <button id="btn-start-app" class="btn-primary-hero">Comecar Treino</button>
+      </div>
+    </section>
+
+    <!-- AREA PRINCIPAL DIVIDIDA EM ABAS LIMPAS -->
+    <section id="workspace-view" class="app-shell hidden">
+      <header class="topbar">
+        <div class="brand-mini">
+          <span id="brand-mini-icon"></span>
+          <span>EloLivre</span>
+        </div>
+
+        <nav class="tabs-nav">
+          <button class="tab-btn active" data-tab="play">
+            <span id="icon-tab-play"></span>
+            <span>Jogar</span>
+          </button>
+          <button class="tab-btn" data-tab="report">
+            <span id="icon-tab-report"></span>
+            <span>Pos-Jogo</span>
+          </button>
+          <button class="tab-btn" data-tab="train">
+            <span id="icon-tab-train"></span>
+            <span>Treinos</span>
+          </button>
+          <button class="tab-btn" data-tab="repertoire">
+            <span id="icon-tab-repertoire"></span>
+            <span>Repertorio</span>
+          </button>
+        </nav>
+
+        <div class="rating-pill">
+          <span>Rating</span>
+          <strong id="topbar-rating">800</strong>
+        </div>
+      </header>
+
+      <main class="main-stage">
+        <!-- ABA 1: JOGAR -->
+        <section id="screen-play" class="tab-screen">
+          <div class="board-frame">
+            <div id="play-board" class="chess-board"></div>
+          </div>
+
+          <aside class="side-panel">
+            <div>
+              <h2 id="play-opening-label" class="panel-title">Partida Livre</h2>
+              <p id="play-bot-label" class="panel-sub">IA calibrada para o seu nivel</p>
+            </div>
+
+            <div class="segmented">
+              <button class="seg-btn bot-level-btn active" data-offset="-75">Acessivel</button>
+              <button class="seg-btn bot-level-btn" data-offset="0">Seu Nivel</button>
+              <button class="seg-btn bot-level-btn" data-offset="120">Desafio</button>
+            </div>
+
+            <div id="play-status" class="status-line">Sua vez de jogar.</div>
+
+            <button id="btn-finish-analyze" class="btn-primary-hero">Encerrar e Analisar</button>
+            <button id="btn-new-game" class="btn-ghost">Reiniciar Tabuleiro</button>
+          </aside>
+        </section>
+
+        <!-- ABA 2: POS-JOGO -->
+        <section id="screen-report" class="tab-screen hidden">
+          <div class="card-stack">
+            <div class="clean-card">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <h2 class="panel-title">Diagnostico da Partida</h2>
+                <strong id="report-accuracy" style="font-size:1.4rem; color:var(--accent-hover);">--%</strong>
+              </div>
+              <div class="split-grid">
+                <div>
+                  <p class="panel-sub" style="margin-bottom:8px; color:var(--accent-hover);">Pontos Fortes</p>
+                  <ul id="report-strengths" class="list-clean">
+                    <li>Jogue ou encerre uma partida para gerar a analise.</li>
+                  </ul>
+                </div>
+                <div>
+                  <p class="panel-sub" style="margin-bottom:8px; color:var(--warning);">Pontos a Melhorar</p>
+                  <ul id="report-weaknesses" class="list-clean">
+                    <li>Seus erros serao convertidos em exercicios automaticamente.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="clean-card">
+              <h3 class="panel-title">Quanto tempo voce quer treinar agora?</h3>
+              <p class="panel-sub">
+                O treinador combina as posicoes exatas da sua partida com padroes taticos complementares.
+              </p>
+              <div class="time-grid">
+                <button class="btn-ghost train-time-btn" data-minutes="15">15 min</button>
+                <button class="btn-ghost train-time-btn" data-minutes="30">30 min</button>
+                <button class="btn-ghost train-time-btn" data-minutes="60">1 hora</button>
+                <button class="btn-ghost train-time-btn" data-minutes="0">Livre</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ABA 3: TREINOS CRONOMETRADOS (RUSH / FOCO) -->
+        <section id="screen-train" class="tab-screen hidden">
+          <div class="board-frame">
+            <div id="train-board" class="chess-board"></div>
+          </div>
+
+          <aside class="side-panel">
+            <div id="train-timer" class="timer-display">15:00</div>
+            <div id="train-score" class="panel-sub">0 acertos  /  0 revisoes</div>
+
+            <div>
+              <h2 id="train-title" class="panel-title">Sessao de Treino</h2>
+              <p id="train-theme" class="panel-sub">Escolha um tempo na aba Pos-Jogo ou inicie agora.</p>
+            </div>
+
+            <div id="train-feedback" class="status-line">Aguardando inicio da sessao.</div>
+
+            <button class="btn-primary-hero train-time-btn" data-minutes="15">Iniciar 15 min</button>
+            <button id="btn-stop-train" class="btn-ghost">Parar e Salvar</button>
+          </aside>
+        </section>
+
+        <!-- ABA 4: REPERTORIO DE ABERTURAS -->
+        <section id="screen-repertoire" class="tab-screen hidden">
+          <div class="card-stack">
+            <div class="clean-card">
+              <h2 class="panel-title">Repertorio e Erros Salvos</h2>
+              <p class="panel-sub">
+                Escolha uma variante para praticar contra a IA. Cada erro cometido fica salvo na memoria daquela linha.
+              </p>
+              <div id="repertoire-list" style="display:flex; flex-direction:column; gap:12px;"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </section>
+  </div>
+
+  <script src="assets/icons.js"></script>
+  <script src="assets/pieces.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/chess-logic.js"></script>
+  <script src="js/board-ui.js"></script>
+  <script src="js/trainer-ui.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
