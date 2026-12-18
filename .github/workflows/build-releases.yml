@@ -1,0 +1,59 @@
+name: Build EloLivre (Windows, macOS, Linux)
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  build-elolivre:
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: windows-latest
+            args: ''
+          - platform: macos-latest
+            args: '--target aarch64-apple-darwin'
+          - platform: ubuntu-22.04
+            args: ''
+
+    runs-on: ${{ matrix.platform }}
+    steps:
+      - name: Baixar código do repositório
+        uses: actions/checkout@v4
+
+      - name: Instalar Rust estável
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.platform == 'macos-latest' && 'aarch64-apple-darwin' || '' }}
+
+      - name: Instalar dependências de sistema (Linux)
+        if: matrix.platform == 'ubuntu-22.04'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf
+
+      - name: Gerar ícones nativos a partir do SVG
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Preparar ícones Tauri
+        run: |
+          npx --yes @tauri-apps/cli@2 icon src-tauri/icons/icon.svg
+
+      - name: Compilar instalador e publicar artefato
+        uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          tagName: v0.1.0
+          releaseName: 'EloLivre v0.1.0'
+          releaseBody: 'Primeira versão oficial do EloLivre para Windows, macOS e Linux.'
+          releaseDraft: true
+          prerelease: false
+          args: ${{ matrix.args }}

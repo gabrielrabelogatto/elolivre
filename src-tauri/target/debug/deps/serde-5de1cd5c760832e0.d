@@ -1,0 +1,14 @@
+C:\Users\bielr\Documents\GitHub\elolivre\src-tauri\target\debug\deps\serde-5de1cd5c760832e0.d: C:\Users\bielr\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.230\src\lib.rs C:\Users\bielr\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.230\src\integer128.rs C:\Users\bielr\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.230\src\private\mod.rs C:\Users\bielr\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.230\src\private\de.rs C:\Users\bielr\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.230\src\private\ser.rs C:\Users\bielr\Documents\GitHub\elolivre\src-tauri\target\debug\build\serde-98e9862e1ab0bcaa\out/private.rs
+
+C:\Users\bielr\Documents\GitHub\elolivre\src-tauri\target\debug\deps\libserde-5de1cd5c760832e0.rlib: C:\Users\bielr\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.230\src\lib.rs C:\Users\bielr\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.230\src\integer128.rs C:\Users\bielr\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.230\src\private\mod.rs C:\Users\bielr\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.230\src\private\de.rs C:\Users\bielr\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.230\src\private\ser.rs C:\Users\bielr\Documents\GitHub\elolivre\src-tauri\target\debug\build\serde-98e9862e1ab0bcaa\out/private.rs
+
+C:\Users\bielr\Documents\GitHub\elolivre\src-tauri\target\debug\deps\libserde-5de1cd5c760832e0.rmeta: C:\Users\bielr\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.230\src\lib.rs C:\Users\bielr\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.230\src\integer128.rs C:\Users\bielr\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.230\src\private\mod.rs C:\Users\bielr\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.230\src\private\de.rs C:\Users\bielr\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.230\src\private\ser.rs C:\Users\bielr\Documents\GitHub\elolivre\src-tauri\target\debug\build\serde-98e9862e1ab0bcaa\out/private.rs
+
+C:\Users\bielr\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.230\src\lib.rs:
+C:\Users\bielr\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.230\src\integer128.rs:
+C:\Users\bielr\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.230\src\private\mod.rs:
+C:\Users\bielr\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.230\src\private\de.rs:
+C:\Users\bielr\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.230\src\private\ser.rs:
+C:\Users\bielr\Documents\GitHub\elolivre\src-tauri\target\debug\build\serde-98e9862e1ab0bcaa\out/private.rs:
+
+# env-dep:OUT_DIR=C:\\Users\\bielr\\Documents\\GitHub\\elolivre\\src-tauri\\target\\debug\\build\\serde-98e9862e1ab0bcaa\\out

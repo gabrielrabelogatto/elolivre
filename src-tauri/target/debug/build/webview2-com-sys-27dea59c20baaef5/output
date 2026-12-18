@@ -1,0 +1,2 @@
+cargo:rustc-link-search=native=C:\Users\bielr\Documents\GitHub\elolivre\src-tauri\target\debug\build\webview2-com-sys-27dea59c20baaef5\out\x64
+cargo:rustc-link-lib=advapi32
